@@ -11,7 +11,7 @@ export default function ReportsPage() {
         <h1 className="text-xl font-semibold text-gray-900 dark:text-white">
           Reports
         </h1>
-        <p className="text-sm text-gray-400">Coming soon — we're building something great.</p>
+        <p className="text-sm text-gray-400">Coming soon — we are building something great.</p>
       </div>
     </div>
   )

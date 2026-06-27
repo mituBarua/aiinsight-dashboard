@@ -54,7 +54,7 @@ const router = useRouter()
     })
     const json = await res.json()
     setData(json)
-    // Cache এ save করো
+    
     localStorage.setItem('dashboard_data', JSON.stringify(json))
   } catch {
     console.error('Failed to fetch data')
@@ -67,12 +67,12 @@ const router = useRouter()
   const saved = localStorage.getItem('business_type')
   if (saved) setBusiness(saved)
   
-  // Cache check — আগে data আছে কিনা দেখো
+  
   const cachedData = localStorage.getItem('dashboard_data')
   if (cachedData) {
     setData(JSON.parse(cachedData))
     setLoading(false)
-    return  // ← API call করবে না
+    return  
   }
   
   fetchData(saved || 'Coffee shop')

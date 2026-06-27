@@ -28,13 +28,13 @@ export default function CategoryChart({ data }: { data: CategoryData[] }) {
             ))}
           </Pie>
           <Tooltip
-            formatter={(value: number) => [`${value}%`, '']}
-            contentStyle={{
-              border: '0.5px solid #E5E7EB',
-              borderRadius: '8px',
-              fontSize: '12px',
-            }}
-          />
+  formatter={(value) => [`${Number(value)}%`, '']}
+  contentStyle={{
+    border: '0.5px solid #E5E7EB',
+    borderRadius: '8px',
+    fontSize: '12px',
+  }}
+/>
         </PieChart>
       </ResponsiveContainer>
       <div className="flex flex-col gap-2 mt-2">

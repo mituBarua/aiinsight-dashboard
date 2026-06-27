@@ -23,17 +23,17 @@ export default function AIPanel({ business, insights }: {
   business: string
   insights: string[] 
 }) {
-  const [messages, setMessages] = useState(initialMessages)
+  const [messages, setMessages] = useState<{role: string, text: string}[]>([
+  { role: 'assistant', text: 'Hi! Ask me anything about your business.' }
+])
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
 
   useEffect(() => {
-    if (insights.length > 0) {
-      setMessages(insights.map((text) => ({ role: 'assistant', text })))
-    } else {
-      setMessages([{ role: 'assistant', text: 'Hi! Ask me anything about your business.' }])
-    }
-  }, [insights])
+  if (insights.length > 0) {
+    setMessages(insights.map((text) => ({ role: 'assistant', text })))
+  }
+}, [insights])
   const sendMessage = async (text: string) => {
     if (!text.trim()) return
 

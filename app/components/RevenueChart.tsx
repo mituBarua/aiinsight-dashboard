@@ -35,14 +35,14 @@ export default function RevenueChart({ data }: { data: RevenueData[] }) {
             tickLine={false}
             tickFormatter={(v) => `$${(v / 1000).toFixed(0)}k`}
           />
-          <Tooltip
-            formatter={(value: number) => [`$${value.toLocaleString()}`, 'Revenue']}
-            contentStyle={{
-              border: '0.5px solid #E5E7EB',
-              borderRadius: '8px',
-              fontSize: '12px',
-            }}
-          />
+         <Tooltip
+  formatter={(value) => [`$${Number(value).toLocaleString()}`, 'Revenue']}
+  contentStyle={{
+    border: '0.5px solid #E5E7EB',
+    borderRadius: '8px',
+    fontSize: '12px',
+  }}
+/>
           <Area
             type="monotone"
             dataKey="revenue"
