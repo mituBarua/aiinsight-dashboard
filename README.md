@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AIInsight — AI Business Dashboard
 
-## Getting Started
+I built this because I wanted to see what it would look like if a small business owner could just type "coffee shop" and instantly get a dashboard that actually makes sense for their business — not generic charts, but real AI-generated insights about their specific industry.
 
-First, run the development server:
+## What it does
+
+You sign up, tell it what kind of business you run, and it generates a full analytics dashboard for you. Revenue trends, top-selling items, weekly traffic patterns, category breakdowns — all powered by Cohere AI. There's also a chat panel on the right where you can ask follow-up questions like "how do I improve my repeat rate?" and get business-specific advice.
+
+## Live demo
+
+[aiinsight-dashboard-43lp.vercel.app](https://aiinsight-dashboard-43lp.vercel.app)
+
+Try it with: coffee shop, restaurant, freelance agency, or e-commerce store.
+
+## Built with
+
+- **Next.js 14** (App Router)
+- **TypeScript**
+- **Tailwind CSS**
+- **Supabase** — auth + database
+- **Cohere AI** — generates all the business data and insights
+- **Recharts** — revenue, category, weekly traffic charts
+
+## Features
+
+- Sign up / log in / log out
+- Onboarding — enter your business type once, dashboard remembers it
+- AI-generated metrics, charts, and recommendations (all specific to your business type)
+- AI chat panel — ask anything about your business
+- Dark mode
+- Protected routes — can't access dashboard without logging in
+- Cached data — navigating between pages doesn't re-trigger AI calls
+
+## Running locally
+
+```bash
+git clone https://github.com/your-username/ai-insight
+cd ai-insight
+npm install
+```
+
+Create a `.env.local` file:
+
+```
+NEXT_PUBLIC_SUPABASE_URL=your-supabase-url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key
+COHERE_API_KEY=your-cohere-api-key
+```
+
+Then:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## What I'd add next
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Real data input (connect your POS or spreadsheet)
+- PDF export for AI reports
+- Multi-business support
+- Mobile responsive layout
