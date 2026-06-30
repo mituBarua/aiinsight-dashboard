@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react'
 import { useTheme } from 'next-themes'
 
 export default function Sidebar() {
+  const [subscriptionStatus, setSubscriptionStatus] = useState('free')
   const { theme, setTheme } = useTheme()
   const pathname = usePathname()
   const router = useRouter()
@@ -17,6 +18,23 @@ const [mounted, setMounted] = useState(false)
   }, [])
 useEffect(() => {
   setMounted(true)
+}, [])
+
+useEffect(() => {
+  const saved = localStorage.getItem('user')
+  if (saved) {
+    const parsedUser = JSON.parse(saved)
+    setUser(parsedUser)
+    
+   
+    fetch('/api/user/status', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: parsedUser.email }),
+    })
+      .then(res => res.json())
+      .then(data => setSubscriptionStatus(data.subscription_status || 'free'))
+  }
 }, [])
   const handleLogout = async () => {
     await fetch('/api/auth/logout', { method: 'POST' })
@@ -47,6 +65,7 @@ useEffect(() => {
           { label: 'Analytics', href: '/analytics' },
           { label: 'Reports', href: '/reports' },
           { label: 'History', href: '/history' },
+          { label: 'Pricing', href: '/pricing' },
           { label: 'Settings', href: '/settings' },
         ].map((item) => (
           <Link
@@ -74,7 +93,9 @@ useEffect(() => {
             <div className="text-xs font-medium text-gray-800 dark:text-gray-200">
               {user?.name || 'Loading...'}
             </div>
-            <div className="text-xs text-gray-400">Free plan</div>
+           <div className="text-xs text-gray-400">
+  {subscriptionStatus === 'active' ? '✨ Pro plan' : 'Free plan'}
+</div>
           </div>
         </div>
 

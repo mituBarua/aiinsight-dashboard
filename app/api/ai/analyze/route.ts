@@ -1,9 +1,32 @@
 import { NextResponse } from 'next/server'
-
+import { supabase } from '@/lib/supabase'
 export async function POST(request: Request) {
   try {
-    const { business } = await request.json()
+   const { business, email } = await request.json() 
+   const { data: user } = await supabase
+      .from('users')
+      .select('subscription_status, analysis_count, last_analysis_date')
+      .eq('email', email)
+      .single()
 
+    const today = new Date().toISOString().split('T')[0]
+    const isNewDay = user?.last_analysis_date !== today
+    const currentCount = isNewDay ? 0 : (user?.analysis_count || 0)
+
+    if (user?.subscription_status !== 'active' && currentCount >= 3) {
+      return NextResponse.json(
+        { error: 'limit_reached', message: 'Daily limit reached. Upgrade to Pro for unlimited analyses.' },
+        { status: 403 }
+      )
+    }
+
+    await supabase
+      .from('users')
+      .update({ 
+        analysis_count: currentCount + 1, 
+        last_analysis_date: today 
+      })
+      .eq('email', email)
     const res = await fetch('https://api.cohere.com/v2/chat', {
       method: 'POST',
       headers: {

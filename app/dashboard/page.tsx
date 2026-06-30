@@ -39,22 +39,34 @@ interface DashboardData {
 }
 
 export default function DashboardPage() {
+  
+
   const [business, setBusiness] = useState('Coffee shop')
   const [data, setData] = useState<DashboardData | null>(null)
   const [loading, setLoading] = useState(true)
 
 const router = useRouter()
- const fetchData = async (biz: string) => {
+const fetchData = async (biz: string) => {
   setLoading(true)
   try {
+    const user = localStorage.getItem('user')
+    const email = user ? JSON.parse(user).email : ''
+
     const res = await fetch('/api/ai/analyze', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ business: biz }),
+      body: JSON.stringify({ business: biz, email }),
     })
+
+    if (res.status === 403) {
+      const errorData = await res.json()
+      alert(errorData.message)
+      window.location.href = '/pricing'
+      return
+    }
+
     const json = await res.json()
     setData(json)
-    
     localStorage.setItem('dashboard_data', JSON.stringify(json))
   } catch {
     console.error('Failed to fetch data')
@@ -78,6 +90,7 @@ const router = useRouter()
   fetchData(saved || 'Coffee shop')
 }, [])
   
+
 
   return (
    <div className="min-h-screen bg-gray-50 dark:bg-[#13151E] flex">
